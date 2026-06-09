@@ -7,13 +7,13 @@ spring:
         webflux:
           routes:
             - id: k8s-demo
-              uri: http://localhost:8080
+              uri: http://my-app:8080
               predicates:
                 - Path=/k8s-demo/v3/api-docs,/k8s-demo/v3/api-docs/**,/api/v1/test,/api/v1/test/**
               filters:
                 - RewritePath=/k8s-demo/(?<remaining>.*),/${remaining}
             - id: mail-service
-              uri: http://localhost:8081
+              uri: http://mail-service:8081
               predicates:
                 - Path=/mail-service/v3/api-docs,/mail-service/v3/api-docs/**,/api/v1/mail,/api/v1/mail/**
               filters:
